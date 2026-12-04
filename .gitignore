@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+*.log
+database/football.db
+database/football.db-*
+data/roster_2026.csv

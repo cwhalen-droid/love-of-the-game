@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franchise HQ | Love of the Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">LOTG<span>.</span></a>
+
+        <div class="sidebar-team">
+            <img id="sidebar-logo" alt="Team logo">
+            <h3 id="sidebar-team-name"></h3>
+            <p>General Manager</p>
+        </div>
+
+        <p class="sidebar-label">FRONT OFFICE</p>
+
+        <nav class="sidebar-nav">
+            <button class="sidebar-link active">Overview</button>
+            <button class="sidebar-link">Roster</button>
+            <a href="trades.html" class="sidebar-link">Trade Center</a>
+            <a href="depth-chart.html" class="sidebar-link">Depth Chart</a>
+            <a href="free-agency.html" class="sidebar-link">Free Agency</a>
+        </nav>
+        <a href="index.html#franchises" class="switch-team">
+            &larr; Switch Franchise
+        </a>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">FRANCHISE HQ / 2026 SEASON</p>
+                <h1 id="dashboard-team-name"></h1>
+                <p class="dashboard-subtitle">
+                    Welcome to the front office, GM.
+                </p>
+            </div>
+
+            <img id="dashboard-team-logo" alt="Team logo">
+        </header>
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <p>Total Players</p>
+                <h2 id="total-players">--</h2>
+                <span>Active roster</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Offense</p>
+                <h2 id="offense-count">--</h2>
+                <span>Offensive personnel</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Defense</p>
+                <h2 id="defense-count">--</h2>
+                <span>Defensive personnel</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Age</p>
+                <h2 id="average-age">--</h2>
+                <span>Roster experience</span>
+            </div>
+
+        </section>
+
+        <section class="roster-section">
+
+            <div class="roster-header">
+                <div>
+                    <p class="eyebrow">PERSONNEL MANAGEMENT</p>
+                    <h2>Team Roster</h2>
+                </div>
+
+                <button id="add-player" class="primary-button" disabled>
+                    + Add Player
+                </button>
+            </div>
+
+            <div class="roster-controls">
+
+                <input type="search" id="player-search" placeholder="Search players...">
+
+                <select id="position-filter">
+                    <option value="">All Positions</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+                <table class="roster-table">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Position</th>
+                            <th>Number</th>
+                            <th>Age</th>
+                            <th>Height</th>
+                            <th>Weight</th>
+                            <th>College</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="roster-body"></tbody>
+                </table>
+            </div>
+
+            <p id="roster-status">Loading roster...</p>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>LOVE OF THE GAME &copy; 2026</p>
+            <p>Unofficial NFL GM Simulator</p>
+        </footer>
+
+    </main>
+
+    <div id="player-modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">PERSONNEL MANAGEMENT</p>
+                    <h2 id="modal-title">Add Player</h2>
+                </div>
+                <button id="close-modal" class="close-modal">&times;</button>
+            </div>
+
+            <form id="player-form">
+
+                <div class="form-grid">
+
+                    <label>
+                        Full Name
+                        <input type="text" id="player-name" required>
+                    </label>
+
+                    <label>
+                        Position
+                        <select id="player-position" required>
+                            <option value="">Select Position</option>
+                            <option>QB</option>
+                            <option>RB</option>
+                            <option>FB</option>
+                            <option>WR</option>
+                            <option>TE</option>
+                            <option>OL</option>
+                            <option>OT</option>
+                            <option>OG</option>
+                            <option>C</option>
+                            <option>DL</option>
+                            <option>DE</option>
+                            <option>DT</option>
+                            <option>LB</option>
+                            <option>OLB</option>
+                            <option>ILB</option>
+                            <option>CB</option>
+                            <option>DB</option>
+                            <option>S</option>
+                            <option>FS</option>
+                            <option>SS</option>
+                            <option>K</option>
+                            <option>P</option>
+                            <option>LS</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Jersey Number
+                        <input type="number" id="player-number" min="0" max="99">
+                    </label>
+
+                    <label>
+                        Age
+                        <input type="number" id="player-age" min="18" max="65">
+                    </label>
+
+                    <label>
+                        Height
+                        <input type="text" id="player-height" placeholder="6'2">
+                    </label>
+
+                    <label>
+                        Weight (lbs)
+                        <input type="number" id="player-weight" min="1">
+                    </label>
+
+                    <label>
+                        College
+                        <input type="text" id="player-college">
+                    </label>
+
+                </div>
+
+                <p id="form-error"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-modal" class="action-button">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Save Player
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

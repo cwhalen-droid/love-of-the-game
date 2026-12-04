@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Center | Love of the Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">LOTG<span>.</span></a>
+
+        <div class="sidebar-team">
+            <img id="sidebar-logo" alt="Team logo">
+            <h3 id="sidebar-team-name"></h3>
+            <p>General Manager</p>
+        </div>
+
+        <p class="sidebar-label">FRONT OFFICE</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="dashboard.html" class="sidebar-link">Roster</a>
+            <a href="trades.html" class="sidebar-link active">Trade Center</a>
+            <a href="depth-chart.html" class="sidebar-link">Depth Chart</a>
+            <a href="free-agency.html" class="sidebar-link">Free Agency</a>
+        </nav>
+
+        <a href="index.html#franchises" class="switch-team">
+            &larr; Switch Franchise
+        </a>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">FRONT OFFICE / TRANSACTIONS</p>
+                <h1>Trade Center</h1>
+                <p class="dashboard-subtitle">
+                    Make your move. Build your dynasty.
+                </p>
+            </div>
+
+            <img id="dashboard-team-logo" alt="Team logo">
+        </header>
+
+        <section class="trade-section">
+
+            <div class="trade-grid">
+
+                <div class="trade-panel">
+
+                    <div class="trade-panel-header">
+                        <img id="own-team-logo" alt="Your team logo">
+
+                        <div>
+                            <p class="eyebrow">YOUR FRANCHISE</p>
+                            <h2 id="own-team-name"></h2>
+                        </div>
+                    </div>
+
+                    <input type="search" id="own-player-search" class="trade-search"
+                        placeholder="Search your players...">
+
+                    <div id="own-roster" class="trade-roster"></div>
+
+                </div>
+
+                <div class="trade-panel">
+
+                    <div class="trade-panel-header">
+                        <img id="partner-team-logo" alt="Trade partner logo">
+
+                        <div>
+                            <p class="eyebrow">TRADE PARTNER</p>
+                            <h2 id="partner-team-name">Select Team</h2>
+                        </div>
+                    </div>
+
+                    <select id="trade-partner">
+                        <option value="">Choose a franchise</option>
+                    </select>
+
+                    <input type="search" id="partner-player-search" class="trade-search"
+                        placeholder="Search their players...">
+
+                    <div id="partner-roster" class="trade-roster"></div>
+
+                </div>
+
+            </div>
+
+            <div class="trade-summary">
+
+                <p class="eyebrow">THE DEAL</p>
+                <h2>Proposed Trade</h2>
+
+                <div class="trade-preview">
+
+                    <div class="trade-selection">
+                        <p>YOU SEND</p>
+                        <div id="outgoing-player">
+                            No player selected
+                        </div>
+                    </div>
+
+                    <div class="trade-arrow">
+                        &#8644;
+                    </div>
+
+                    <div class="trade-selection">
+                        <p>YOU RECEIVE</p>
+                        <div id="incoming-player">
+                            No player selected
+                        </div>
+                    </div>
+
+                </div>
+
+                <p id="trade-status"></p>
+
+                <button id="execute-trade" class="primary-button" disabled>
+                    Execute Trade
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>LOVE OF THE GAME &copy; 2026</p>
+            <p>Unofficial NFL GM Simulator</p>
+        </footer>
+
+    </main>
+
+    <script src="trades.js"></script>
+
+</body>
+
+</html>

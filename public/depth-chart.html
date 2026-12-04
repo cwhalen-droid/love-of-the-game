@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depth Chart | Love of the Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">LOTG<span>.</span></a>
+
+        <div class="sidebar-team">
+            <img id="sidebar-logo" alt="Team logo">
+            <h3 id="sidebar-team-name"></h3>
+            <p>General Manager</p>
+        </div>
+
+        <p class="sidebar-label">FRONT OFFICE</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="dashboard.html" class="sidebar-link">Roster</a>
+            <a href="trades.html" class="sidebar-link">Trade Center</a>
+            <a href="depth-chart.html" class="sidebar-link active">Depth Chart</a>
+            <a href="free-agency.html" class="sidebar-link">Free Agency</a>
+        </nav>
+
+        <a href="index.html#franchises" class="switch-team">
+            &larr; Switch Franchise
+        </a>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">FRONT OFFICE / STARTING LINEUP</p>
+                <h1>Depth Chart</h1>
+                <p class="dashboard-subtitle">
+                    Every position matters. Build your starting eleven.
+                </p>
+            </div>
+
+            <img id="dashboard-team-logo" alt="Team logo">
+        </header>
+
+        <section class="depth-section">
+
+            <div class="depth-tabs">
+                <button class="depth-tab active" data-unit="offense">
+                    Offense
+                </button>
+
+                <button class="depth-tab" data-unit="defense">
+                    Defense
+                </button>
+
+                <button class="depth-tab" data-unit="special">
+                    Special Teams
+                </button>
+            </div>
+
+            <div class="depth-header">
+                <div>
+                    <p class="eyebrow">STARTING PERSONNEL</p>
+                    <h2 id="formation-title">Offensive Formation</h2>
+                </div>
+
+                <button id="auto-fill" class="action-button">
+                    Auto Fill Lineup
+                </button>
+            </div>
+
+            <div class="depth-layout">
+
+                <div class="football-field" id="football-field">
+                    <div class="field-endzone" id="field-team-name"></div>
+                    <div id="formation-players"></div>
+                </div>
+
+                <div class="depth-player-panel">
+                    <p class="eyebrow">PERSONNEL SELECTION</p>
+                    <h2 id="selected-position-title">
+                        Select a Position
+                    </h2>
+
+                    <p id="position-description">
+                        Click a position on the field to assign a player.
+                    </p>
+
+                    <div id="eligible-players"></div>
+                </div>
+
+            </div>
+
+            <div class="depth-actions">
+                <p id="depth-status"></p>
+
+                <button id="save-lineup" class="primary-button" disabled>
+                    Save Lineup
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>LOVE OF THE GAME &copy; 2026</p>
+            <p>Unofficial NFL GM Simulator</p>
+        </footer>
+
+    </main>
+
+    <script src="depth-chart.js"></script>
+
+</body>
+</html>
