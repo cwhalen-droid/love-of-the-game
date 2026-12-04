@@ -78,15 +78,22 @@ The player API also supports filtering by team, position, and player name.
 
 1. Clone the repository.
 2. Open the project folder in a terminal.
-3. Install the dependencies:
+3. Install the required dependencies:
 
    npm install
 
-4. Start the server:
+4. Import the NFL roster data into SQLite:
+
+   node database/importPlayers.js
+
+5. Start the server:
 
    node app.js
 
-5. Open http://localhost:5000 in a web browser.
+6. Open http://localhost:5000 in a web browser.
+
+Note: The import command initializes the player database. Running it again will reset the player rosters and remove previous roster changes.
+
 
 ## Testing
 
@@ -112,3 +119,16 @@ Connecting the frontend to the REST API and keeping the database updated was als
 ## Disclaimer
 
 Love of the Game is an unofficial educational project and is not affiliated with the NFL. All roster changes and transactions take place within the simulator.
+
+
+## Data Source and Attribution
+
+NFL roster data was obtained from nflverse.
+
+Source: https://github.com/nflverse/nflverse-data/releases/tag/rosters
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+https://creativecommons.org/licenses/by/4.0/
+
+The original dataset is included in the data folder. Active players are filtered and imported into SQLite for use within the simulator.

@@ -5,4 +5,3 @@ node_modules/
 *.log
 database/football.db
 database/football.db-*
-data/roster_2026.csv
