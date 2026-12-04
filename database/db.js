@@ -12,35 +12,32 @@ const db = new sqlite3.Database(
     }
 );
 
-db.run(`
-    CREATE TABLE IF NOT EXISTS players (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        team TEXT NOT NULL,
-        position TEXT NOT NULL,
-        jerseyNumber INTEGER,
-        age INTEGER,
-        height TEXT,
-        weight INTEGER,
-        college TEXT
-    )
-`);
+db.serialize(() => {
+    db.run(`
+        CREATE TABLE IF NOT EXISTS players (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            team TEXT NOT NULL,
+            position TEXT NOT NULL,
+            jerseyNumber INTEGER,
+            age INTEGER,
+            height TEXT,
+            weight INTEGER,
+            college TEXT,
+            headshot TEXT
+        )
+    `);
 
-db.run('ALTER TABLE players ADD COLUMN headshot TEXT', (err) => {
-    if (err && !err.message.includes('duplicate column name')) {
-        console.log(err.message);
-    }
+    db.run(`
+        CREATE TABLE IF NOT EXISTS depth_charts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            team TEXT NOT NULL,
+            unit TEXT NOT NULL,
+            slot TEXT NOT NULL,
+            playerId INTEGER NOT NULL,
+            UNIQUE(team, unit, slot)
+        )
+    `);
 });
-
-db.run(`
-    CREATE TABLE IF NOT EXISTS depth_charts (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        team TEXT NOT NULL,
-        unit TEXT NOT NULL,
-        slot TEXT NOT NULL,
-        playerId INTEGER NOT NULL,
-        UNIQUE(team, unit, slot)
-    )
-`);
 
 module.exports = db;
